@@ -1,0 +1,16 @@
+<div class="container text-center mt-4">
+  <h1 class="mb-4">Pokédex & Rickdex</h1>
+
+  <div class="btn-group mb-4">
+    <button class="btn btn-outline-primary" (click)="view = 'pokedex'">Pokédex</button>
+    <button class="btn btn-outline-success" (click)="view = 'mortydex'">Rickdex</button>
+  </div>
+
+  <div *ngIf="view === 'pokedex'">
+    <app-pokemon></app-pokemon>
+  </div>
+
+  <div *ngIf="view === 'mortydex'">
+    <app-mortydex></app-mortydex>
+  </div>
+</div>

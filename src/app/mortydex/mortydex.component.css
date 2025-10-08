@@ -1,0 +1,16 @@
+.rick-card {
+  border-radius: 15px;
+  background: linear-gradient(145deg, #ffffff, #8aff8a);
+  transition: transform 0.2s;
+}
+
+.rick-card:hover {
+  transform: scale(1.05);
+}
+
+.rick-img {
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  margin-top: 15px;
+}

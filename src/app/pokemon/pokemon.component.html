@@ -1,0 +1,42 @@
+<div class="container mt-4 text-center">
+  <!-- Barra de búsqueda -->
+  <div class="row mb-4 justify-content-center">
+    <div class="col-12 col-md-6">
+      <input [(ngModel)]="query" type="text" class="form-control"
+             placeholder="Busca un Pokémon (ej: pikachu)">
+    </div>
+  </div>
+
+  <!-- Grid de cartas -->
+  <div class="row justify-content-center">
+    <div *ngFor="let p of filteredPokemons()" class="col-12 col-sm-6 col-md-4 col-lg-3 mb-4">
+      <div class="card shadow-lg border-warning pokemon-card">
+        <img [src]="p.sprites.other['official-artwork'].front_default"
+             class="card-img-top mx-auto d-block pokemon-img"
+             [alt]="p.name">
+        <div class="card-body">
+          <h5 class="card-title">#{{ p.id }} - {{ p.name | titlecase }}</h5>
+          <div class="pokemon-card-footer text-start">
+            <p><b>Tipo:</b> {{ getPokemonTypes(p) }}</p>
+            <p><b>Peso:</b> {{ p.weight / 10 }} kg</p>
+            <p><b>Altura:</b> {{ p.height / 10 }} m</p>
+            <p><b>Experiencia:</b> {{ p.base_experience }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Paginación -->
+  <nav class="d-flex justify-content-center mt-4">
+    <ul class="pagination flex-wrap justify-content-center">
+      <li *ngFor="let page of totalPagesArray()" class="page-item">
+        <button class="page-link"
+                (click)="goToPage(page)"
+                [class.active]="currentPage === page">
+          {{ page }}
+        </button>
+      </li>
+    </ul>
+  </nav>
+</div>

@@ -1,0 +1,39 @@
+<div class="container mt-4 text-center">
+  <!-- Barra de búsqueda -->
+  <div class="row mb-4 justify-content-center">
+    <div class="col-12 col-md-6">
+      <input [(ngModel)]="query" type="text" class="form-control" placeholder="Busca un personaje (ej: Rick)">
+    </div>
+  </div>
+
+  <!-- Grid de cartas -->
+  <div class="row justify-content-center">
+    <div *ngFor="let c of filteredCharacters()" class="col-12 col-sm-6 col-md-4 col-lg-3 mb-4">
+      <div class="card shadow-lg border-success rick-card">
+        <img [src]="c.image"
+             class="card-img-top mx-auto d-block rick-img"
+             alt="{{ c.name }}">
+        <div class="card-body">
+          <h5 class="card-title">{{ c.name }}</h5>
+          <p><b>Estado:</b> {{ c.status }}</p>
+          <p><b>Especie:</b> {{ c.species }}</p>
+          <p><b>Género:</b> {{ c.gender }}</p>
+          <p><b>Origen:</b> {{ c.origin.name }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Paginación -->
+  <nav class="d-flex justify-content-center mt-4">
+    <ul class="pagination flex-wrap justify-content-center">
+      <li class="page-item" *ngFor="let page of totalPagesArray()">
+        <button class="page-link"
+                (click)="goToPage(page)"
+                [ngClass]="{ 'active': currentPage === page }">
+          {{ page }}
+        </button>
+      </li>
+    </ul>
+  </nav>
+</div>

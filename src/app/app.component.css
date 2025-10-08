@@ -1,0 +1,125 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+body {
+  background: radial-gradient(circle at top, #b4f5c9, #4acfac);
+  font-family: 'Press Start 2P', cursive;
+}
+
+.title {
+  font-size: 28px;
+  color: #1c3d5a;
+  -webkit-text-stroke: 1px #97ce4c;
+  margin-bottom: 20px;
+  text-shadow: 2px 2px #333;
+}
+
+/* buscador */
+.search-box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+.search-box input {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 2px solid #1c3d5a;
+  outline: none;
+  width: 250px;
+  text-align: center;
+}
+.search-box button {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 8px;
+  background: #1c3d5a;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.search-box button:hover {
+  background: #97ce4c;
+  color: #000;
+}
+
+/* error */
+.error {
+  color: red;
+  font-size: 14px;
+  margin-top: 5px;
+}
+
+/* carta */
+.pokemon-card {
+  width: 340px;
+  margin: 30px auto;
+  border: 6px solid #97ce4c;
+  border-radius: 20px;
+  background: linear-gradient(180deg, #ffffff 60%, #aef5d1 100%);
+  box-shadow: 0px 10px 25px rgba(0,0,0,0.6);
+  padding: 15px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.pokemon-card::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: conic-gradient(
+    from 0deg,
+    #ff0000,
+    #ff9900,
+    #ffff00,
+    #00ff00,
+    #00ffff,
+    #0000ff,
+    #ff00ff,
+    #ff0000
+  );
+  animation: holo 6s linear infinite;
+  opacity: 0.25;
+  z-index: 0;
+}
+@keyframes holo {
+  0% { transform: rotate(0deg);}
+  100% { transform: rotate(360deg);}
+}
+.pokemon-card * {
+  position: relative;
+  z-index: 1;
+}
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(90deg, #97ce4c, #1c3d5a);
+  padding: 5px 10px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+.pokemon-name {
+  font-size: 20px;
+  font-weight: bold;
+  color: #1c3d5a;
+  text-shadow: 1px 1px #000;
+}
+.pokemon-id {
+  font-size: 16px;
+  font-weight: bold;
+  color: #ff0000;
+}
+.pokemon-img {
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  margin: 15px 0;
+  border: 3px solid #1c3d5a;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: inset 0px 0px 10px rgba(0,0,0,0.3);
+}
