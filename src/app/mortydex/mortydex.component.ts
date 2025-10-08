@@ -8,6 +8,7 @@ import { HttpClient } from '@angular/common/http';
 })
 export class MortydexComponent implements OnInit {
   characters: any[] = [];
+  filtered: any[] = [];
   query: string = '';
   currentPage: number = 1;
   itemsPerPage: number = 10;
@@ -23,22 +24,23 @@ export class MortydexComponent implements OnInit {
     this.http.get<any>(`https://rickandmortyapi.com/api/character/?page=${this.currentPage}`)
       .subscribe(res => {
         this.characters = res.results;
+        this.filtered = this.characters;
         this.totalPages = res.info.pages;
       });
   }
 
-  filteredCharacters(): any[] {
-    return this.characters.filter(c =>
+  searchCharacters(): void {
+    this.filtered = this.characters.filter(c =>
       c.name.toLowerCase().includes(this.query.toLowerCase())
     );
-  }
-
-  totalPagesArray(): number[] {
-    return Array(this.totalPages).fill(0).map((_, i) => i + 1);
   }
 
   goToPage(page: number): void {
     this.currentPage = page;
     this.loadCharacters();
+  }
+
+  totalPagesArray(): number[] {
+    return Array(this.totalPages).fill(0).map((_, i) => i + 1);
   }
 }

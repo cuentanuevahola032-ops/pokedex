@@ -1,16 +1,32 @@
+.title {
+  font-size: 32px;
+  font-weight: bold;
+  color: #00b894;
+  text-shadow: 2px 2px #81ecec, 4px 4px #2d3436;
+}
+
 .rick-card {
   border-radius: 15px;
-  background: linear-gradient(145deg, #ffffff, #8aff8a);
-  transition: transform 0.2s;
+  background: linear-gradient(145deg, #d4f8e8, #ffffff);
+  border: 2px solid #00b894;
+  transition: transform 0.25s ease-in-out, box-shadow 0.25s ease;
 }
 
 .rick-card:hover {
-  transform: scale(1.05);
+  transform: scale(1.07);
+  box-shadow: 0 8px 20px rgba(0, 184, 148, 0.5);
 }
 
 .rick-img {
-  width: 180px;
-  height: 180px;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
   object-fit: cover;
-  margin-top: 15px;
+  margin-top: 10px;
+}
+
+.page-link.active {
+  background-color: #00b894 !important;
+  color: white !important;
+  border-color: #2d3436 !important;
 }

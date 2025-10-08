@@ -1,12 +1,31 @@
+.title {
+  font-size: 32px;
+  font-weight: bold;
+  color: #2a75bb;
+  text-shadow: 2px 2px #ffcb05, 4px 4px #000;
+}
+
 .pokemon-card {
   border-radius: 15px;
-  background: #fffbea;
-  transition: transform 0.2s;
+  background: linear-gradient(145deg, #ffffff, #fff9c4);
+  border: 2px solid #ffcb05;
+  transition: transform 0.25s ease-in-out, box-shadow 0.25s ease;
 }
+
 .pokemon-card:hover {
-  transform: scale(1.05);
+  transform: scale(1.07);
+  box-shadow: 0 8px 20px rgba(255, 203, 5, 0.5);
 }
+
 .pokemon-img {
-  width: 120px;
-  height: 120px;
+  width: 130px;
+  height: 130px;
+  object-fit: contain;
+  margin-top: 10px;
+}
+
+.page-link.active {
+  background-color: #ffcb05 !important;
+  color: black !important;
+  border-color: #2a75bb !important;
 }
